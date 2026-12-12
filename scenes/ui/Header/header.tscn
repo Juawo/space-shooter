@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://c0vqen28qapix"]
+
+[ext_resource type="Texture2D" uid="uid://yr1yjx7t4ctd" path="res://assets/ui/header/header-bg.png" id="1_ciito"]
+[ext_resource type="Texture2D" uid="uid://br1w1qgo0urw4" path="res://assets/ui/header/badge-detail.png" id="2_1qy3o"]
+[ext_resource type="Shader" uid="uid://bpywu1jetxbtc" path="res://scenes/ui/Header/header.gdshader" id="2_lyd8d"]
+[ext_resource type="Script" uid="uid://c2mus3llrpuu0" path="res://scripts/ui/Header/header.gd" id="2_xd2co"]
+[ext_resource type="Theme" uid="uid://baekyrpyqgsw7" path="res://scenes/ui/outer-space-ui-theme.tres" id="3_1qy3o"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lyd8d"]
+shader = ExtResource("2_lyd8d")
+shader_parameter/color_a = Color(0.21960784, 0.4509804, 0.7019608, 1)
+shader_parameter/color_b = Color(0, 0, 0, 0)
+shader_parameter/thickness_a = 15.0
+shader_parameter/thickness_b = 15.0
+shader_parameter/angle_deg = 62.308011509630006
+shader_parameter/speed = 30.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xd2co"]
+shader = ExtResource("2_lyd8d")
+shader_parameter/color_a = Color(0.21960784, 0.4509804, 0.7019608, 1)
+shader_parameter/color_b = Color(0, 0, 0, 0)
+shader_parameter/thickness_a = 15.0
+shader_parameter/thickness_b = 15.0
+shader_parameter/angle_deg = -62.30799440963
+shader_parameter/speed = -30.0
+
+[node name="Header" type="Control" unique_id=43554180]
+layout_mode = 3
+anchor_right = 1.01
+anchor_bottom = 0.072000004
+offset_right = -3.119995
+offset_bottom = -0.024002075
+grow_horizontal = 2
+pivot_offset = Vector2(210, 33)
+size_flags_horizontal = 3
+script = ExtResource("2_xd2co")
+
+[node name="BarContainer" type="MarginContainer" parent="." unique_id=2119451765]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(210, 32)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="BarContainer" unique_id=1909476270]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="BarContainer/HBoxContainer" unique_id=237795366]
+material = SubResource("ShaderMaterial_lyd8d")
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ColorRect2" type="ColorRect" parent="BarContainer/HBoxContainer" unique_id=304366982]
+material = SubResource("ShaderMaterial_xd2co")
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Background" type="TextureRect" parent="." unique_id=1793537909]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ciito")
+
+[node name="Detail" type="TextureRect" parent="." unique_id=1818482344]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.24100001
+anchor_right = 0.75900006
+anchor_bottom = 0.87900007
+offset_left = -0.03300476
+offset_right = 0.032958984
+offset_bottom = -0.014003754
+grow_horizontal = 2
+texture = ExtResource("2_1qy3o")
+
+[node name="TitlesContainer" type="MarginContainer" parent="Detail" unique_id=1833254861]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Detail/TitlesContainer" unique_id=944111413]
+layout_mode = 2
+theme_override_constants/separation = -2
+alignment = 1
+
+[node name="HeaderTitle" type="Label" parent="Detail/TitlesContainer/VBoxContainer" unique_id=598446723]
+layout_mode = 2
+theme = ExtResource("3_1qy3o")
+theme_type_variation = &"HeaderTitle"
+text = "Title"
+horizontal_alignment = 1
+
+[node name="HeaderSubtitle" type="Label" parent="Detail/TitlesContainer/VBoxContainer" unique_id=1550739747]
+visible = false
+layout_mode = 2
+theme = ExtResource("3_1qy3o")
+theme_override_font_sizes/font_size = 20
+text = "Subtitle"
+horizontal_alignment = 1
