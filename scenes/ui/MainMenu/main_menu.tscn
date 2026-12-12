@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://brwl6ygpwkkyh" path="res://scripts/ui/MainMenu/main_menu.gd" id="1_epepa"]
 [ext_resource type="FontFile" uid="uid://d30hgfkq7jl3v" path="res://assets/ui/fonts/Jersey_25/Jersey25-Regular.ttf" id="1_ift2n"]
-[ext_resource type="PackedScene" uid="uid://qora2f2xvu2o" path="res://scenes/ui/MainMenu/leader_board_button.tscn" id="1_ql3r1"]
-[ext_resource type="PackedScene" uid="uid://cpgj0vj2rsnpv" path="res://scenes/ui/MainMenu/config_buttons.tscn" id="3_ql3r1"]
+[ext_resource type="PackedScene" uid="uid://c0vqen28qapix" path="res://scenes/ui/Header/header.tscn" id="2_ql3r1"]
 
 [sub_resource type="Animation" id="Animation_b771k"]
 length = 0.001
@@ -46,18 +45,6 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(2, 1, 1),
 "update": 0,
 "values": [Vector2(-98, -62.5), Vector2(-98, -82.5), Vector2(-98, -700)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("MarginContainer/VBoxContainer/HeaderWrapper/Header:position")
-tracks/2/interp = 2
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.3, 0.56666666),
-"transitions": PackedFloat32Array(2, 1, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(0, 80), Vector2(0, -150)]
 }
 
 [sub_resource type="Animation" id="Animation_mfgk4"]
@@ -102,7 +89,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 30
+theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 20
 
@@ -114,50 +101,15 @@ custom_minimum_size = Vector2(392, 54)
 layout_mode = 2
 mouse_filter = 1
 
-[node name="Header" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HeaderWrapper" unique_id=1954835562]
+[node name="Header" parent="MarginContainer/VBoxContainer/HeaderWrapper" unique_id=43554180 instance=ExtResource("2_ql3r1")]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_bottom = 0.00012207031
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_vertical = 0
-size_flags_stretch_ratio = 0.0
-theme_override_constants/separation = 30
-alignment = 1
-
-[node name="LeaderBoardButton" parent="MarginContainer/VBoxContainer/HeaderWrapper/Header" unique_id=131150619 instance=ExtResource("1_ql3r1")]
-custom_minimum_size = Vector2(68, 54)
-layout_mode = 2
-size_flags_horizontal = 2
-pathScene = "res://scenes/ui/Leaderboard/leaderboard.tscn"
-
-[node name="HighScoreLabel" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HeaderWrapper/Header" unique_id=907817516]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-
-[node name="ScoreLabel" type="Label" parent="MarginContainer/VBoxContainer/HeaderWrapper/Header/HighScoreLabel" unique_id=2112928787]
-layout_mode = 2
-mouse_filter = 1
-theme_override_fonts/font = ExtResource("1_ift2n")
-theme_override_font_sizes/font_size = 24
-text = "HighScore"
-horizontal_alignment = 1
-
-[node name="ScoreValueLabel" type="Label" parent="MarginContainer/VBoxContainer/HeaderWrapper/Header/HighScoreLabel" unique_id=2018231240]
-layout_mode = 2
-mouse_filter = 1
-theme_override_fonts/font = ExtResource("1_ift2n")
-theme_override_font_sizes/font_size = 24
-text = "2839"
-horizontal_alignment = 1
-
-[node name="ConfigButtons" parent="MarginContainer/VBoxContainer/HeaderWrapper/Header" unique_id=61609366 instance=ExtResource("3_ql3r1")]
-custom_minimum_size = Vector2(68, 54)
-layout_mode = 2
-size_flags_horizontal = 10
+anchor_left = -0.026
+anchor_right = 1.026
+anchor_bottom = 1.222
+offset_left = 0.19200039
+offset_right = -0.1920166
+offset_bottom = 0.012001038
+title = "Highscore"
 
 [node name="TitleWrapper" type="Control" parent="MarginContainer/VBoxContainer" unique_id=476994504]
 layout_mode = 2
