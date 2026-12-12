@@ -1,0 +1,13 @@
+Attribuite for used assets in OuterSpace
+
+### UI
+
+- Icons
+<a href="https://www.flaticon.com/free-icons/spaceship" title="spaceship icons">Spaceship icons created by heisenberg_jr - Flaticon</a>
+<a href="https://www.flaticon.com/free-icons/podium" title="podium icons">Podium icons created by Pixel perfect - Flaticon</a>
+<a href="https://www.flaticon.com/free-icons/settings" title="settings icons">Settings icons created by Pixel perfect - Flaticon</a>
+<a href="https://www.flaticon.com/free-icons/up-arrow" title="up arrow icons">Up arrow icons created by SumberRejeki - Flaticon</a>
+<a href="https://www.flaticon.com/free-icons/using-phone" title="using phone icons">Using phone icons created by redempticon - Flaticon</a>
+<a href="https://www.flaticon.com/free-icons/refresh" title="refresh icons">Refresh icons created by Dave Gandy - Flaticon</a>
+<a href="https://www.flaticon.com/free-icons/video" title="video icons">Video icons created by vectaicon - Flaticon</a>
+<a href="https://www.flaticon.com/free-icons/homepage" title="homepage icons">Homepage icons created by Md Tanvirul Haque - Flaticon</a>

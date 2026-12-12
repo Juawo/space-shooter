@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bs6lfdvjtdex6"
-path="res://.godot/imported/highscore_button.png-d91fa9dfef745ae1e1d5e7bb90941147.ctex"
+uid="uid://3gybm3my0rrf"
+path="res://.godot/imported/separator-section.png-91196ff3d9f0939f157402a468e458ea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ui/buttons/highscore_button.png"
-dest_files=["res://.godot/imported/highscore_button.png-d91fa9dfef745ae1e1d5e7bb90941147.ctex"]
+source_file="res://assets/ui/settings/separator-section.png"
+dest_files=["res://.godot/imported/separator-section.png-91196ff3d9f0939f157402a468e458ea.ctex"]
 
 [params]
 
