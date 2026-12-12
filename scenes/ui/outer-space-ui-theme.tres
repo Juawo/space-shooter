@@ -1,0 +1,64 @@
+[gd_resource type="Theme" format=3 uid="uid://baekyrpyqgsw7"]
+
+[ext_resource type="FontFile" uid="uid://blq5578110ui5" path="res://assets/ui/fonts/Sofia_Sans/static/SofiaSans-Regular.ttf" id="1_g6p68"]
+[ext_resource type="Texture2D" uid="uid://b2pwy6rkm7nom" path="res://assets/ui/settings/soun-slider-detail.png" id="1_momg3"]
+[ext_resource type="Texture2D" uid="uid://clnswtd3ff7pb" path="res://assets/ui/settings/grabber-selected.png" id="2_nfm5e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nfm5e"]
+bg_color = Color(0.2538, 0.2592, 0.27, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g6p68"]
+bg_color = Color(0.1764706, 0.18431373, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_momg3"]
+bg_color = Color(0.29803923, 0.3137255, 0.34901962, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rkmvx"]
+bg_color = Color(0.3882353, 0.7176471, 0.9411765, 1)
+skew = Vector2(0.3, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m10dm"]
+bg_color = Color(0.5722277, 0.80529857, 0.9732105, 1)
+skew = Vector2(0.3, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g6bfe"]
+bg_color = Color(0.1764706, 0.18431373, 0.2, 1)
+skew = Vector2(0.3, 0)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.40784314, 0.40784314, 0.40784314, 1)
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ug2tw"]
+bg_color = Color(0.27450982, 0.2901961, 0.3372549, 0.98039216)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+corner_detail = 1
+
+[resource]
+default_font = ExtResource("1_g6p68")
+default_font_size = 18
+Button/colors/font_color = Color(0.85709167, 0.8669633, 0.8834175, 1)
+Button/colors/font_pressed_color = Color(0.9860074, 0.9860074, 0.9860074, 1)
+Button/colors/icon_normal_color = Color(0.6313726, 0.654902, 0.7019608, 1)
+Button/colors/icon_pressed_color = Color(0.8352941, 0.85490197, 0.84313726, 1)
+Button/styles/disabled = SubResource("StyleBoxFlat_nfm5e")
+Button/styles/normal = SubResource("StyleBoxFlat_g6p68")
+Button/styles/pressed = SubResource("StyleBoxFlat_momg3")
+HSlider/constants/center_grabber = 1
+HSlider/icons/grabber = ExtResource("1_momg3")
+HSlider/icons/grabber_disabled = null
+HSlider/icons/grabber_highlight = ExtResource("2_nfm5e")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_rkmvx")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_m10dm")
+HSlider/styles/slider = SubResource("StyleBoxFlat_g6bfe")
+HeaderTitle/base_type = &"Label"
+HeaderTitle/font_sizes/font_size = 22
+Label/colors/font_color = Color(0.94064856, 0.94797593, 0.94356084, 1)
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_ug2tw")
