@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bbbo4ak1iusxr"]
+
+[ext_resource type="Script" uid="uid://dvchjhy7n63jn" path="res://scripts/ui/NavigationBar/navigation_bar.gd" id="1_2espp"]
+[ext_resource type="Texture2D" uid="uid://4dplyfpgi56r" path="res://assets/ui/footbar-icons/leaderboard-icon.png" id="1_g777u"]
+[ext_resource type="Theme" uid="uid://baekyrpyqgsw7" path="res://scenes/ui/outer-space-ui-theme.tres" id="1_pcq3a"]
+[ext_resource type="ButtonGroup" uid="uid://bpgeqiqv50qgw" path="res://scenes/ui/NavigationBar/navigation_bar_button_group.tres" id="2_k27lg"]
+[ext_resource type="Texture2D" uid="uid://cj1ew4wnrbbhl" path="res://assets/ui/footbar-icons/spaceship-icon.png" id="4_k0pdm"]
+[ext_resource type="Texture2D" uid="uid://0ixwb2hejei5" path="res://assets/ui/footbar-icons/settings-icon.png" id="5_2espp"]
+
+[node name="NavigationBar" type="HBoxContainer" unique_id=1650171215]
+custom_minimum_size = Vector2(0, 120)
+anchors_preset = -1
+anchor_top = 0.869
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 20.127014
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 0
+script = ExtResource("1_2espp")
+metadata/_edit_use_anchors_ = true
+
+[node name="LeaderboardBtn" type="Button" parent="." unique_id=1490061280]
+custom_minimum_size = Vector2(130, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme = ExtResource("1_pcq3a")
+theme_type_variation = &"NavBarLeftBtn"
+toggle_mode = true
+button_group = ExtResource("2_k27lg")
+text = "Leaderboard"
+icon = ExtResource("1_g777u")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="HomeBtn" type="Button" parent="." unique_id=1920722614]
+custom_minimum_size = Vector2(130, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme = ExtResource("1_pcq3a")
+theme_type_variation = &"NavBarMiddleBtn"
+toggle_mode = true
+button_pressed = true
+button_group = ExtResource("2_k27lg")
+text = "Home"
+icon = ExtResource("4_k0pdm")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="SettingsBtn" type="Button" parent="." unique_id=826315373]
+custom_minimum_size = Vector2(130, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+theme = ExtResource("1_pcq3a")
+theme_type_variation = &"NavBarRightBtn"
+toggle_mode = true
+button_group = ExtResource("2_k27lg")
+text = "Settings"
+icon = ExtResource("5_2espp")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
