@@ -50,7 +50,6 @@ enabled=PackedStringArray("res://addons/LootLockerSDK/plugin.cfg")
 
 folder_colors={
 "res://addons/": "gray",
-"res://android/": "gray",
 "res://assets/": "purple",
 "res://scenes/": "green",
 "res://scripts/": "yellow"
