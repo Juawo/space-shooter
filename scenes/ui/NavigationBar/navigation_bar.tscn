@@ -13,15 +13,14 @@ anchors_preset = -1
 anchor_top = 0.869
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 20.127014
+offset_top = 0.12701416
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 0
 script = ExtResource("1_2espp")
-metadata/_edit_use_anchors_ = true
 
 [node name="LeaderboardBtn" type="Button" parent="." unique_id=1490061280]
-custom_minimum_size = Vector2(130, 100)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
@@ -36,7 +35,7 @@ vertical_icon_alignment = 0
 expand_icon = true
 
 [node name="HomeBtn" type="Button" parent="." unique_id=1920722614]
-custom_minimum_size = Vector2(130, 100)
+custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
@@ -52,7 +51,7 @@ vertical_icon_alignment = 0
 expand_icon = true
 
 [node name="SettingsBtn" type="Button" parent="." unique_id=826315373]
-custom_minimum_size = Vector2(130, 100)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 8
