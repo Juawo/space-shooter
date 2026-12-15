@@ -29,19 +29,19 @@ expand_margin_top = 5.0
 expand_margin_bottom = 5.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_30tay"]
-content_margin_top = 10.0
+content_margin_top = 30.0
 bg_color = Color(0.2538, 0.2592, 0.27, 1)
 corner_radius_top_left = 16
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7v8go"]
-content_margin_top = 10.0
+content_margin_top = 30.0
 bg_color = Color(0.1764706, 0.18431373, 0.2, 1)
 corner_radius_top_left = 16
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7u3bq"]
-content_margin_top = 10.0
+content_margin_top = 30.0
 bg_color = Color(0.29803923, 0.3137255, 0.34901962, 1)
 border_width_bottom = 8
 border_color = Color(0.8980392, 0.8980392, 0.9019608, 1)
@@ -49,19 +49,19 @@ corner_radius_top_left = 16
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f8mh4"]
-content_margin_top = 10.0
+content_margin_top = 30.0
 bg_color = Color(0.2538, 0.2592, 0.27, 1)
 corner_radius_top_right = 16
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qfkca"]
-content_margin_top = 10.0
+content_margin_top = 30.0
 bg_color = Color(0.1764706, 0.18431373, 0.2, 1)
 corner_radius_top_right = 16
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6wq58"]
-content_margin_top = 10.0
+content_margin_top = 30.0
 bg_color = Color(0.29803923, 0.3137255, 0.34901962, 1)
 border_width_bottom = 8
 border_color = Color(0.8980392, 0.8980392, 0.9019608, 1)
@@ -86,7 +86,7 @@ Button/colors/icon_pressed_color = Color(0.8352941, 0.85490197, 0.84313726, 1)
 Button/constants/icon_max_width = 28
 Button/styles/disabled = ExtResource("1_rkmvx")
 Button/styles/focus = null
-Button/styles/hover = null
+Button/styles/hover = ExtResource("1_g6bfe")
 Button/styles/normal = ExtResource("1_g6bfe")
 Button/styles/pressed = ExtResource("2_m10dm")
 HSlider/constants/center_grabber = 1
