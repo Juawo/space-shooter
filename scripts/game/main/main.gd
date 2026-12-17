@@ -5,7 +5,7 @@ extends Node2D
 var control_popup_scene : PackedScene = preload("res://scenes/ui/Settings/select_control_pop_up.tscn")
 
 # "Componentes" do jogo
-@onready var main_menu : Control = $UI/MainMenu
+@onready var menu_shell: Control = $UI/MenuShell
 @onready var pause_menu: Control = $UI/PauseMenu
 @onready var game_over: Control = $UI/GameOver
 @onready var game_world: Node2D = $GameWorld
@@ -27,7 +27,6 @@ func _ready() -> void:
 	GameEvents.player_first_register.connect(_on_player_first_register)
 	state = GameStates.MAIN_MENU
 	check_control_selection()
-	
 
 func check_control_selection() -> void :
 	if SaveManager.has_chosen_control == false:
@@ -70,14 +69,14 @@ func _set_state(newValue : GameStates):
 				await GameEvents.hud_closed
 			game_world.reset_game()
 			get_tree().paused = true
-			main_menu.showMainMenu()
+			menu_shell.show_menu()
 			
 		GameStates.GAME :
 			get_tree().paused = false
 			SoundManager.switch_music_to_game()
 			SoundManager.set_music_opaque(false)
-			if main_menu.showing:
-				main_menu.hideMainMenu()
+			if menu_shell.is_showing:
+				menu_shell.hide_menu()
 			if not game_world.hud.is_showing:
 				game_world.show_hud()
 			if pause_menu.is_showing:
