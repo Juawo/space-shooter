@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://ddd87qy3vm7lw"]
+
+[ext_resource type="PackedScene" uid="uid://c0vqen28qapix" path="res://scenes/ui/Header/header.tscn" id="1_0m6ja"]
+[ext_resource type="Script" uid="uid://7x2wqh50rpj1" path="res://scripts/ui/MenuShell/menu_shell.gd" id="1_nn8vv"]
+[ext_resource type="PackedScene" uid="uid://bbbo4ak1iusxr" path="res://scenes/ui/NavigationBar/navigation_bar.tscn" id="2_oubf2"]
+[ext_resource type="PackedScene" uid="uid://cumwujwhqn00f" path="res://scenes/ui/MainMenu/main_menu.tscn" id="2_vn21a"]
+[ext_resource type="PackedScene" uid="uid://c3hvl54is461g" path="res://scenes/ui/Leaderboard/leaderboard.tscn" id="3_yk3c0"]
+[ext_resource type="PackedScene" uid="uid://bcj3rjhiu6pbd" path="res://scenes/ui/Settings/settings.tscn" id="4_nn8vv"]
+
+[node name="MenuShell" type="Control" unique_id=1169617577]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nn8vv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1962391777]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="Header" parent="VBoxContainer" unique_id=43554180 instance=ExtResource("1_0m6ja")]
+layout_mode = 2
+size_flags_vertical = 2
+
+[node name="PageContainer" type="Control" parent="VBoxContainer" unique_id=1547345298]
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 19
+
+[node name="MainMenu" parent="VBoxContainer/PageContainer" unique_id=1411683720 instance=ExtResource("2_vn21a")]
+visible = false
+layout_mode = 1
+
+[node name="Leaderboard" parent="VBoxContainer/PageContainer" unique_id=38726134 instance=ExtResource("3_yk3c0")]
+visible = false
+layout_mode = 1
+
+[node name="Settings" parent="VBoxContainer/PageContainer" unique_id=1597925856 instance=ExtResource("4_nn8vv")]
+visible = false
+layout_mode = 1
+
+[node name="NavigationBar" parent="VBoxContainer" unique_id=1650171215 instance=ExtResource("2_oubf2")]
+layout_mode = 2
+size_flags_vertical = 10
