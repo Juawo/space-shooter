@@ -1,7 +1,7 @@
 extends Control
 
-@onready var v_box_container: VBoxContainer = $MarginContainer/VBoxContainer/Panel/MarginContainer/ScrollContainer/VBoxContainer
-@onready var erro_return: RichTextLabel = $MarginContainer/VBoxContainer/Panel/MarginContainer/erro_return
+@onready var v_box_container: VBoxContainer = $VBoxContainer/Panel/MarginContainer/ScrollContainer/VBoxContainer
+@onready var erro_return: RichTextLabel = $VBoxContainer/Panel/MarginContainer/erro_return
 var row_scene := load("res://scenes/ui/Leaderboard/leaderboard_row.tscn")
 var main_scene := load("res://scenes/game/main.tscn")
 
@@ -28,7 +28,3 @@ func populate_leaderboard(status_code, data):
 		new_scene.populate(data[i])
 		if i % 2 == 0:
 			new_scene.get_node("Panel").self_modulate = Color(1, 1, 1, 0.05)
-
-func _on_back_button_pressed() -> void:
-	SoundManager.play_click()
-	get_tree().change_scene_to_packed(main_scene)
