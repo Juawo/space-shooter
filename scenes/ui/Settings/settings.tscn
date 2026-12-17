@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bpl058yad5e01" path="res://scripts/ui/Settings/settings.gd" id="1_gxyng"]
 [ext_resource type="FontFile" uid="uid://d30hgfkq7jl3v" path="res://assets/ui/fonts/Jersey_25/Jersey25-Regular.ttf" id="2_83c71"]
-[ext_resource type="PackedScene" uid="uid://c0vqen28qapix" path="res://scenes/ui/Header/header.tscn" id="3_c5h6l"]
 [ext_resource type="ButtonGroup" uid="uid://ufcbx7y462q8" path="res://scenes/ui/Settings/controlbuttongroup.tres" id="4_w3asu"]
-[ext_resource type="PackedScene" uid="uid://crrtm6jpxvoqw" path="res://scenes/game/background/background_layered.tscn" id="5_c5h6l"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j8eje"]
 bg_color = Color(0.44313726, 0.44313726, 0.44705883, 0.80784315)
@@ -53,9 +51,6 @@ grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("1_gxyng")
 
-[node name="background_parallax" parent="." unique_id=131884898 instance=ExtResource("5_c5h6l")]
-position = Vector2(207, 0)
-
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=636918181]
 layout_mode = 1
 anchors_preset = 15
@@ -63,18 +58,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="HeaderWrapper" type="Control" parent="VBoxContainer" unique_id=674841476]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Header" parent="VBoxContainer/HeaderWrapper" unique_id=43554180 instance=ExtResource("3_c5h6l")]
-layout_mode = 1
-anchor_right = 1.0
-anchor_bottom = 0.14500001
-offset_left = 0.0
-offset_right = 2.0
-offset_bottom = -0.12000275
 
 [node name="ContentSettings" type="MarginContainer" parent="VBoxContainer" unique_id=226606212]
 layout_mode = 2

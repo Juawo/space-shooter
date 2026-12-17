@@ -13,20 +13,18 @@ var update_nickname_scene : PackedScene = preload("res://scenes/ui/Settings/nick
 @onready var music_slider: HSlider = $VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Sound/SoundContainer/MusicSlider
 @onready var music_value: Label = $VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Sound/SoundContainer/MusicValue
 
-@onready var sfx_value: Label = $VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Sound/SFXContainer2/SFXValue
 @onready var sfx_slider: HSlider = $VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Sound/SFXContainer2/SFXSlider
+@onready var sfx_value: Label = $VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Sound/SFXContainer2/SFXValue
 
 @onready var sensibilityt_slider: HSlider = $VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Sensibility/SensibilityContainer/SensibilitytSlider
 @onready var sensibility_value: Label = $VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Sensibility/SensibilityContainer/SensibilityValue
 
 @onready var language_option: OptionButton = $VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Language/LanguageOption
+
 @onready var tilt_button: Button = $VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Controls/ControlsOptions/TiltButton
 @onready var touch_button: Button = $VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Controls/ControlsOptions/TouchButton
-@onready var nickname: Label = $VBoxContainer/Header/HBoxContainer/HBoxContainer/Nickname
 
 func _ready() -> void:
-	nickname.text = SaveManager.playerName
-	
 	music_volume = SaveManager.music_volume
 	sfx_volume = SaveManager.sfx_volume
 	
@@ -86,7 +84,6 @@ func _on_change_button_pressed() -> void:
 	scene.nickname_changed.connect(_on_nickname_changed)
 	
 func _on_nickname_changed(new_nickname : String) -> void :
-	nickname.text = new_nickname
 	SoundManager.play_impact()
 	
 var old_sfx_value := 0.0
