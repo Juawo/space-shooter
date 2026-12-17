@@ -2,74 +2,6 @@
 
 [ext_resource type="Script" uid="uid://brwl6ygpwkkyh" path="res://scripts/ui/MainMenu/main_menu.gd" id="1_epepa"]
 [ext_resource type="FontFile" uid="uid://d30hgfkq7jl3v" path="res://assets/ui/fonts/Jersey_25/Jersey25-Regular.ttf" id="1_ift2n"]
-[ext_resource type="PackedScene" uid="uid://c0vqen28qapix" path="res://scenes/ui/Header/header.tscn" id="2_ql3r1"]
-
-[sub_resource type="Animation" id="Animation_b771k"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MarginContainer/VBoxContainer/InstructionWrapper/instruction:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_epepa"]
-resource_name = "hide_menu"
-length = 0.8
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MarginContainer/VBoxContainer/InstructionWrapper/instruction:position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3, 0.56666666),
-"transitions": PackedFloat32Array(2, 1, 1),
-"update": 0,
-"values": [Vector2(5, 870), Vector2(5, 835), Vector2(5, 950)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("MarginContainer/VBoxContainer/TitleWrapper/title:position")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.3, 0.56666666),
-"transitions": PackedFloat32Array(2, 1, 1),
-"update": 0,
-"values": [Vector2(-98, -62.5), Vector2(-98, -82.5), Vector2(-98, -700)]
-}
-
-[sub_resource type="Animation" id="Animation_mfgk4"]
-resource_name = "idle"
-length = 0.5
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MarginContainer/VBoxContainer/InstructionWrapper/instruction:modulate")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0.28627452), Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_b771k"]
-_data = {
-&"RESET": SubResource("Animation_b771k"),
-&"hide_menu": SubResource("Animation_epepa"),
-&"idle": SubResource("Animation_mfgk4")
-}
 
 [node name="MainMenu" type="Control" unique_id=1411683720]
 layout_mode = 3
@@ -81,53 +13,16 @@ grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("1_epepa")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1657245143]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=850788581]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 0
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=850788581]
+[node name="title" type="Label" parent="VBoxContainer" unique_id=304397431]
 layout_mode = 2
-
-[node name="HeaderWrapper" type="Control" parent="MarginContainer/VBoxContainer" unique_id=792354388]
-custom_minimum_size = Vector2(392, 54)
-layout_mode = 2
-mouse_filter = 1
-
-[node name="Header" parent="MarginContainer/VBoxContainer/HeaderWrapper" unique_id=43554180 instance=ExtResource("2_ql3r1")]
-layout_mode = 1
-anchor_left = -0.026
-anchor_right = 1.026
-anchor_bottom = 1.222
-offset_left = 0.19200039
-offset_right = -0.1920166
-offset_bottom = 0.012001038
-title = "Highscore"
-
-[node name="TitleWrapper" type="Control" parent="MarginContainer/VBoxContainer" unique_id=476994504]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 6
-mouse_filter = 1
-
-[node name="title" type="Label" parent="MarginContainer/VBoxContainer/TitleWrapper" unique_id=304397431]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -98.0
-offset_top = -62.5
-offset_right = 98.0
-offset_bottom = 62.5
-grow_horizontal = 2
-grow_vertical = 2
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.8
 mouse_filter = 1
@@ -137,41 +32,13 @@ text = "OUTER
 SPACE"
 horizontal_alignment = 1
 
-[node name="InstructionWrapper" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1738946733]
-layout_mode = 2
-size_flags_vertical = 3
-size_flags_stretch_ratio = 0.32
-mouse_filter = 1
-
-[node name="instruction" type="Label" parent="MarginContainer/VBoxContainer/InstructionWrapper" unique_id=1146826698]
-top_level = true
-layout_mode = 0
-offset_left = 5.0
-offset_top = 860.0
-offset_right = 397.0
-offset_bottom = 887.0001
-size_flags_vertical = 10
-mouse_filter = 1
-theme_override_fonts/font = ExtResource("1_ift2n")
-theme_override_font_sizes/font_size = 26
-text = "Tap to play"
-horizontal_alignment = 1
-
 [node name="BackgroundTapArea" type="Button" parent="." unique_id=417474922]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.114503816
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-disabled = true
-metadata/_edit_use_anchors_ = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=422927443]
-libraries/ = SubResource("AnimationLibrary_b771k")
-
-[connection signal="gui_input" from="." to="." method="_on_gui_input"]
 [connection signal="pressed" from="BackgroundTapArea" to="." method="_on_background_tap_area_pressed"]
-[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
