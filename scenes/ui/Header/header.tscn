@@ -2,44 +2,34 @@
 
 [ext_resource type="Shader" uid="uid://bpywu1jetxbtc" path="res://scenes/ui/Header/header.gdshader" id="2_lyd8d"]
 [ext_resource type="Script" uid="uid://c2mus3llrpuu0" path="res://scripts/ui/Header/header.gd" id="2_xd2co"]
-[ext_resource type="Theme" uid="uid://baekyrpyqgsw7" path="res://scenes/ui/outer-space-ui-theme.tres" id="3_1qy3o"]
 [ext_resource type="Shader" uid="uid://bft5jdvgveu8e" path="res://scenes/ui/Header/header_shape.gdshader" id="4_shape"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lyd8d"]
 shader = ExtResource("2_lyd8d")
 shader_parameter/color_a = Color(0.21960784, 0.4509804, 0.7019608, 1)
 shader_parameter/color_b = Color(0, 0, 0, 0)
-shader_parameter/thickness_a = 15.0
+shader_parameter/thickness_a = 13.0
 shader_parameter/thickness_b = 15.0
-shader_parameter/angle_deg = -59.11199425782
+shader_parameter/angle_deg = -64.9999945375
 shader_parameter/speed = 30.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xd2co"]
 shader = ExtResource("2_lyd8d")
 shader_parameter/color_a = Color(0.21960784, 0.4509804, 0.7019608, 1)
 shader_parameter/color_b = Color(0, 0, 0, 0)
-shader_parameter/thickness_a = 15.0
+shader_parameter/thickness_a = 13.0
 shader_parameter/thickness_b = 15.0
-shader_parameter/angle_deg = 59.0000113525
+shader_parameter/angle_deg = 65.0000116375
 shader_parameter/speed = -30.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
 resource_local_to_scene = true
 shader = ExtResource("4_shape")
 shader_parameter/fill_color = Color(0.1764706, 0.18431373, 0.2, 1)
-shader_parameter/rect_size = Vector2(413, 66)
-shader_parameter/bottom_half_width = 80.0
-shader_parameter/bevel_width = 50.0
-shader_parameter/bevel_height = 27.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_detail"]
-resource_local_to_scene = true
-shader = ExtResource("4_shape")
-shader_parameter/fill_color = Color(0.29803923, 0.3137255, 0.34901962, 1)
-shader_parameter/rect_size = Vector2(214, 62)
-shader_parameter/bottom_half_width = 70.0
-shader_parameter/bevel_width = 37.0
-shader_parameter/bevel_height = 22.0
+shader_parameter/rect_size = Vector2(420, 66)
+shader_parameter/bottom_half_width = 90.0
+shader_parameter/bevel_width = 44.0
+shader_parameter/bevel_height = 20.0
 
 [node name="Header" type="Control" unique_id=43554180]
 custom_minimum_size = Vector2(0, 66)
@@ -85,49 +75,3 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
-[node name="Detail" type="ColorRect" parent="." unique_id=1282743966]
-material = SubResource("ShaderMaterial_detail")
-layout_mode = 1
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -107.0
-offset_right = 107.0
-offset_bottom = -4.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="TitlesContainer" type="MarginContainer" parent="." unique_id=1763545133]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="VBoxContainer" type="VBoxContainer" parent="TitlesContainer" unique_id=1730653881]
-layout_mode = 2
-theme_override_constants/separation = -2
-alignment = 1
-
-[node name="HeaderTitle" type="Label" parent="TitlesContainer/VBoxContainer" unique_id=1373108109]
-layout_mode = 2
-theme = ExtResource("3_1qy3o")
-theme_type_variation = &"HeaderTitle"
-text = "Title"
-horizontal_alignment = 1
-
-[node name="HeaderSubtitle" type="Label" parent="TitlesContainer/VBoxContainer" unique_id=552630232]
-visible = false
-layout_mode = 2
-theme = ExtResource("3_1qy3o")
-theme_override_font_sizes/font_size = 20
-text = "Subtitle"
-horizontal_alignment = 1
