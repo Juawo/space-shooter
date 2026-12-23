@@ -30,7 +30,7 @@ func _on_tab_changed(tab : int) -> void :
 	
 	if current_page != null :
 		if current_page.has_method("on_tab_exit") :
-			current_page.on_tab_extit()
+			current_page.on_tab_exit()
 		current_page.visible = false
 	
 	current_page = next_page
@@ -38,14 +38,6 @@ func _on_tab_changed(tab : int) -> void :
 	
 	if current_page.has_method("on_tab_enter") :
 		current_page.on_tab_enter()
-	
-	match tab :
-		NavigationBar.Tab.Leaderboard : 
-			header.set_titles("Leaderboard")
-		NavigationBar.Tab.Home :
-			header.set_titles("HighScore", str(SaveManager.high_score))
-		NavigationBar.Tab.Settings :
-			header.set_titles("Settings")
 
 func show_menu() -> void:
 	visible = true
