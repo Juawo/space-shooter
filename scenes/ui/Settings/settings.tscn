@@ -284,8 +284,11 @@ theme_override_fonts/font = ExtResource("2_83c71")
 theme_override_font_sizes/font_size = 28
 text = "2006"
 
+[connection signal="drag_ended" from="VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Sound/SoundContainer/MusicSlider" to="." method="_on_music_slider_drag_ended"]
 [connection signal="value_changed" from="VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Sound/SoundContainer/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="drag_ended" from="VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Sound/SFXContainer2/SFXSlider" to="." method="_on_sfx_slider_drag_ended"]
 [connection signal="value_changed" from="VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Sound/SFXContainer2/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
+[connection signal="drag_ended" from="VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Sensibility/SensibilityContainer/SensibilitytSlider" to="." method="_on_sensibilityt_slider_drag_ended"]
 [connection signal="value_changed" from="VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Sensibility/SensibilityContainer/SensibilitytSlider" to="." method="_on_sensibilityt_slider_value_changed"]
 [connection signal="item_selected" from="VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Language/LanguageOption" to="." method="_on_language_option_item_selected"]
 [connection signal="toggled" from="VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Controls/ControlsOptions/TiltButton" to="." method="_on_tilt_button_toggled"]

@@ -7,7 +7,6 @@ var sensibility : float = 100.0
 var language : int
 var controlMode : Controls = Controls.TILT
 
-var main_scene : PackedScene = preload("res://scenes/game/main.tscn")
 var update_nickname_scene : PackedScene = preload("res://scenes/ui/Settings/nickname_update_panel.tscn")
 
 @onready var music_slider: HSlider = $VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Sound/SoundContainer/MusicSlider
@@ -24,47 +23,59 @@ var update_nickname_scene : PackedScene = preload("res://scenes/ui/Settings/nick
 @onready var tilt_button: Button = $VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Controls/ControlsOptions/TiltButton
 @onready var touch_button: Button = $VBoxContainer/ContentSettings/VBoxContainer/Panel/MarginContainer/VBoxContainer/Controls/ControlsOptions/TouchButton
 
-func _ready() -> void:
+func on_tab_enter() -> void :
 	music_volume = SaveManager.music_volume
 	sfx_volume = SaveManager.sfx_volume
 	
-	music_slider.value = music_volume
-	sfx_slider.value = sfx_volume
+	music_slider.set_value_no_signal(music_volume)
+	music_value.text = str(music_volume)  + "%"
+	
+	sfx_slider.set_value_no_signal(sfx_volume)
+	sfx_value.text = str(sfx_volume)  + "%"
 	
 	sensibility = SaveManager.sensibility
-	sensibilityt_slider.value = sensibility
-
+	sensibilityt_slider.set_value_no_signal(sensibility)
+	sensibility_value.text = str(sensibility)
+	
 	language = SaveManager.language
 	language_option.select(language)
 
 	controlMode = SaveManager.control_mode as Controls
-	tilt_button.button_pressed = (controlMode == Controls.TILT)
-	touch_button.button_pressed = (controlMode == Controls.TOUCH)
+	tilt_button.set_pressed_no_signal((controlMode == Controls.TILT))
+	touch_button.set_pressed_no_signal((controlMode == Controls.TOUCH))
 	
-func _on_language_option_item_selected(index: int) -> void:
-	SoundManager.play_click()
-	language = index
+	old_music_value = music_volume
+	old_sense_value = sensibility
+	old_sfx_value = sfx_volume
+	
+	
+func on_tab_exit() -> void:
+	save_configuration()
 
-func _on_button_pressed() -> void:
-	SoundManager.play_click()
+func save_configuration() -> void:
 	SaveManager.music_volume = music_volume
 	SaveManager.sfx_volume = sfx_volume
 	SaveManager.language = language
 	SaveManager.control_mode = controlMode
 	SaveManager.sensibility = sensibility
 	SaveManager.save_data()
-	
-	get_tree().change_scene_to_packed(main_scene)
+
+func _on_language_option_item_selected(index: int) -> void:
+	SoundManager.play_click()
+	language = index
+	save_configuration()
 
 func _on_tilt_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		controlMode = Controls.TILT
 		SoundManager.play_click()
+		save_configuration()
 
 func _on_touch_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		controlMode = Controls.TOUCH
 		SoundManager.play_click()
+		save_configuration()
 
 var old_sense_value := 0.0
 func _on_sensibilityt_slider_value_changed(value: float) -> void:
@@ -82,10 +93,12 @@ func _on_change_button_pressed() -> void:
 	scene.position = Vector2(0,20)
 	add_child(scene)
 	scene.nickname_changed.connect(_on_nickname_changed)
-	
+	save_configuration()
+
+# TODO : Update this for the new design
 func _on_nickname_changed(new_nickname : String) -> void :
 	SoundManager.play_impact()
-	
+
 var old_sfx_value := 0.0
 func _on_sfx_slider_value_changed(value: float) -> void:
 	sfx_value.text = str(int(value)) + "%"
@@ -107,4 +120,15 @@ func _on_music_slider_value_changed(value: float) -> void:
 	else :
 		SoundManager.play_scroll(false)
 	old_music_value = value
-	
+
+func _on_music_slider_drag_ended(value_changed: bool) -> void:
+	if value_changed :
+		save_configuration()
+
+func _on_sfx_slider_drag_ended(value_changed: bool) -> void:
+	if value_changed :
+		save_configuration()
+
+func _on_sensibilityt_slider_drag_ended(value_changed: bool) -> void:
+	if value_changed :
+		save_configuration()
