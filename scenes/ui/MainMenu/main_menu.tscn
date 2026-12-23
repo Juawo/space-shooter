@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://cumwujwhqn00f"]
 
 [ext_resource type="Script" uid="uid://brwl6ygpwkkyh" path="res://scripts/ui/MainMenu/main_menu.gd" id="1_epepa"]
-[ext_resource type="FontFile" uid="uid://d30hgfkq7jl3v" path="res://assets/ui/fonts/Jersey_25/Jersey25-Regular.ttf" id="1_ift2n"]
+[ext_resource type="Theme" uid="uid://baekyrpyqgsw7" path="res://scenes/ui/outer-space-ui-theme.tres" id="2_ql3r1"]
+[ext_resource type="FontFile" uid="uid://ohlepvgd8ocy" path="res://assets/ui/fonts/Rowdies/Rowdies-Bold.ttf" id="3_epepa"]
 
 [node name="MainMenu" type="Control" unique_id=1411683720]
 layout_mode = 3
@@ -26,7 +27,8 @@ layout_mode = 2
 size_flags_vertical = 6
 size_flags_stretch_ratio = 0.8
 mouse_filter = 1
-theme_override_fonts/font = ExtResource("1_ift2n")
+theme = ExtResource("2_ql3r1")
+theme_override_fonts/font = ExtResource("3_epepa")
 theme_override_font_sizes/font_size = 60
 text = "OUTER
 SPACE"
