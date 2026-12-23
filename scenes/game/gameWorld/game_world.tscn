@@ -14,7 +14,7 @@ metadata/_edit_vertical_guides_ = [0.0]
 position = Vector2(206, -1)
 
 [node name="Player" parent="." unique_id=396130970 instance=ExtResource("2_lcs20")]
-position = Vector2(196, 840)
+position = Vector2(196, 712.00006)
 
 [node name="EnemiesSpawner" parent="." unique_id=1373439168 instance=ExtResource("4_uepgv")]
 
