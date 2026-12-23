@@ -19,6 +19,5 @@ visible = false
 visible = false
 
 [node name="MenuShell" parent="UI" unique_id=1169617577 instance=ExtResource("4_j7lav")]
-visible = false
 
 [node name="GameWorld" parent="." unique_id=1715572432 instance=ExtResource("3_yd8kv")]
